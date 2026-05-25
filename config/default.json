@@ -1,0 +1,72 @@
+{
+  "model": {
+    "nLayers":   6,
+    "nHeads":    8,
+    "dModel":    256,
+    "dFF":       1024,
+    "vocabSize": 8192,
+    "maxSeqLen": 2048,
+    "dropout":   0.1,
+    "initScale": 0.02,
+    "useRoPE":   true,
+    "kvHeads":   4
+  },
+  "generation": {
+    "temperature":       0.8,
+    "topK":              50,
+    "topP":              0.92,
+    "repetitionPenalty": 1.1,
+    "maxNewTokens":      512,
+    "doSample":          true,
+    "beamSize":          1
+  },
+  "training": {
+    "lr":              0.0003,
+    "weightDecay":     0.01,
+    "batchSize":       4,
+    "gradAccumSteps":  4,
+    "warmupSteps":     100,
+    "totalSteps":      5000,
+    "labelSmoothing":  0.1,
+    "checkpointEvery": 500,
+    "logEvery":        10,
+    "maxGradNorm":     1.0
+  },
+  "tokenizer": {
+    "targetVocabSize": 8192,
+    "minFreq":         2,
+    "maxTokenLen":     64
+  },
+  "rag": {
+    "chunkSize":    512,
+    "chunkOverlap": 64,
+    "maxResults":   8,
+    "topK":         4
+  },
+  "security": {
+    "maxRequestsPerMin": 30,
+    "refillRate":        3,
+    "maxInputLength":    8000,
+    "enableAuditLog":    true
+  },
+  "server": {
+    "port":         3000,
+    "cors":         true,
+    "compression":  true,
+    "wsHeartbeat":  30000
+  },
+  "personalities": {
+    "default": {
+      "temperature": 0.8,
+      "topP":        0.92
+    },
+    "coder": {
+      "temperature": 0.4,
+      "topP":        0.85
+    },
+    "creative": {
+      "temperature": 1.1,
+      "topP":        0.97
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "kipros-ai",
+  "version": "2.0.0",
+  "description": "Kipros AI 2.0-Free — Self-hosted AI assistant + CLI by topr4kdev",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "kipros": "./kipros.js"
+  },
+  "scripts": {
+    "start":   "node src/server.js",
+    "dev":     "node --watch src/server.js",
+    "cli":     "node kipros.js",
+    "serve":   "node kipros.js serve",
+    "chat":    "node kipros.js chat",
+    "setup":   "node scripts/setup.js",
+    "test":    "node scripts/test.js"
+  },
+  "dependencies": {
+    "express":     "^4.18.2",
+    "ws":          "^8.16.0",
+    "compression": "^1.7.4",
+    "cors":        "^2.8.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "topr4kdev",
+  "license": "MIT",
+  "keywords": ["ai","local","ollama","cli","roblox","javascript","self-hosted"]
+}

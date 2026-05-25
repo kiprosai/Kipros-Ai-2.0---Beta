@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Kipros AI 2.0</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"/>
+<link rel="stylesheet" href="/css/main.css"/>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="auth-logo">🧠</span>
+      <div>
+        <div class="auth-title-big">Kipros AI</div>
+        <div class="auth-subtitle">2.0-Free · by topr4kdev</div>
+      </div>
+    </div>
+
+    <div id="loginView">
+      <h2 class="form-heading">Sign in</h2>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+      <div id="loginErr" class="form-error"></div>
+      <button class="btn-primary full" id="loginBtn">Sign In</button>
+      <p class="form-switch">Don't have an account? <a id="toSignup">Create one</a></p>
+    </div>
+
+    <div id="signupView" class="hidden">
+      <h2 class="form-heading">Create account</h2>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password <span class="label-hint">min 6 chars</span></label>
+        <input type="password" id="signupPassword" placeholder="••••••••"/>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="signupConfirm" placeholder="••••••••"/>
+      </div>
+      <div id="signupErr" class="form-error"></div>
+      <button class="btn-primary full" id="signupBtn">Create Account</button>
+      <p class="form-switch">Already have an account? <a id="toLogin">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appScreen" class="app-screen hidden">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <span class="brand-icon">🧠</span>
+        <div class="brand-text">
+          <span class="brand-name">Kipros AI</span>
+          <span class="brand-ver">2.0-Free</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="sidebarClose" title="Close sidebar">✕</button>
+    </div>
+
+    <button class="new-chat-btn" id="newChatBtn">+ New Chat</button>
+
+    <div class="sidebar-section">
+      <div class="section-label">Personality</div>
+      <div class="personality-row" id="personalityBtns">
+        <button class="p-chip active" data-k="default">🧠 Default</button>
+        <button class="p-chip" data-k="coder">💻 Coder</button>
+        <button class="p-chip" data-k="creative">✨ Creative</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section flex-1">
+      <div class="section-label">Recent Chats</div>
+      <div id="recentChats" class="recent-list">
+        <div class="empty-state">No conversations yet</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Tools</div>
+      <div class="tools-list">
+        <div class="tool-row"><span class="tool-dot green"></span>Calculator</div>
+        <div class="tool-row"><span class="tool-dot blue"></span>Web Fetcher</div>
+        <div class="tool-row"><span class="tool-dot purple"></span>Knowledge Base</div>
+        <div class="tool-row"><span class="tool-dot orange"></span>File Reader</div>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="sidebar-btn" id="openSettings">⚙️ Settings</button>
+      <button class="sidebar-btn" id="openMemory">📚 Knowledge</button>
+      <button class="sidebar-btn danger" id="logoutBtn">🚪 Logout</button>
+      <div class="by-credit">by <strong>topr4kdev</strong></div>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+  <!-- Main chat area -->
+  <main class="chat-area">
+    <!-- Header -->
+    <header class="chat-header">
+      <button class="icon-btn" id="menuBtn" title="Menu">☰</button>
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Connecting...</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="clearChatBtn" title="Clear chat">🗑</button>
+        <button class="icon-btn" id="exportBtn" title="Export chat">⬇</button>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div class="messages" id="messages">
+      <!-- Welcome -->
+      <div id="welcome" class="welcome">
+        <div class="welcome-icon">🧠</div>
+        <h1>Kipros AI <span class="accent">2.0-Free</span></h1>
+        <p class="welcome-desc">Your private local AI — no external APIs, by topr4kdev</p>
+        <div class="suggestion-grid">
+          <button class="suggestion" data-prompt="Explain how async/await works in JavaScript with examples">⚡ JavaScript async/await</button>
+          <button class="suggestion" data-prompt="Write a Roblox Lua DataStore script that saves player coins and XP">🎮 Roblox DataStore</button>
+          <button class="suggestion" data-prompt="What is the difference between SQL and NoSQL databases?">🗄 SQL vs NoSQL</button>
+          <button class="suggestion" data-prompt="Explain recursion with a simple example">🔄 Recursion explained</button>
+          <button class="suggestion" data-prompt="https://en.wikipedia.org/wiki/Artificial_intelligence">🌐 Fetch a webpage</button>
+          <button class="suggestion" data-prompt="What is quantum computing and how does it work?">⚛ Quantum computing</button>
+        </div>
+        <div class="welcome-tip">💡 Paste any URL · Upload files with 📎 · Ask anything</div>
+        <div id="ollamaBanner" class="ollama-banner hidden">
+          <span>⚠️ Ollama not detected — AI cannot generate answers</span>
+          <button id="ollamaSetupBtn">Setup Guide</button>
+        </div>
+      </div>
+
+      <!-- Message list -->
+      <div id="msgList" class="msg-list"></div>
+    </div>
+
+    <!-- File preview bar -->
+    <div id="fileBar" class="file-bar hidden">
+      <span id="fileName" class="file-name"></span>
+      <button id="removeFile" class="remove-file">✕</button>
+    </div>
+
+    <!-- Input -->
+    <div class="input-area">
+      <div class="input-box" id="inputBox">
+        <button class="input-icon" id="attachBtn" title="Attach file or image">📎</button>
+        <input type="file" id="fileInput" accept="image/*,.txt,.js,.ts,.lua,.py,.rs,.go,.java,.cpp,.c,.json,.md,.html,.css" style="display:none"/>
+        <textarea id="msgInput" class="msg-textarea" placeholder="Message Kipros... (Shift+Enter for new line)" rows="1"></textarea>
+        <button class="input-icon" id="voiceBtn" title="Voice input">🎤</button>
+        <button class="send-btn" id="sendBtn" title="Send (Enter)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="input-hint">No token limits · Fully local · No external APIs</div>
+    </div>
+  </main>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div id="settingsPanel" class="panel hidden">
+  <div class="panel-header">
+    <h3>⚙️ Settings</h3>
+    <button class="icon-btn" id="closeSettings">✕</button>
+  </div>
+  <div class="panel-body">
+
+    <div class="panel-section">
+      <div class="panel-label">🤖 AI Engine (Ollama)</div>
+      <div id="ollamaStatusBox" class="info-box">Checking Ollama...</div>
+      <div id="ollamaModelsList" class="model-chips hidden"></div>
+      <div class="input-row" style="margin-top:8px">
+        <input type="text" id="pullModelInput" class="panel-input flex-1" placeholder="e.g. llama3.2, phi3, mistral, codellama"/>
+        <button class="btn-primary" id="pullModelBtn">⬇ Pull</button>
+      </div>
+      <div id="pullProgress" class="pull-progress hidden"></div>
+      <div class="info-box" style="font-size:.75rem;margin-top:6px;line-height:1.7">
+Recommended models:
+• llama3.2   — best all-around (2GB)
+• phi3       — fast + coding (2GB)
+• mistral    — high quality (4GB)
+• codellama  — code expert (4GB)</div>
+    </div>
+      <div class="slider-row">
+        <label>Temperature <span class="slider-val" id="tempVal">0.8</span></label>
+        <input type="range" id="tempRange" min="0.1" max="2.0" step="0.05" value="0.8"/>
+        <div class="slider-hint">Lower = focused · Higher = creative</div>
+      </div>
+      <div class="slider-row">
+        <label>Max Tokens <span class="slider-val" id="maxTokVal">512</span></label>
+        <input type="range" id="maxTokRange" min="64" max="2048" step="64" value="512"/>
+      </div>
+      <div class="slider-row">
+        <label>Top-P <span class="slider-val" id="topPVal">0.92</span></label>
+        <input type="range" id="topPRange" min="0.1" max="1.0" step="0.01" value="0.92"/>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Display</div>
+      <div class="toggle-row">
+        <span>Show thinking steps</span>
+        <button class="toggle-btn active" id="stepsToggle" data-key="showSteps"><span class="toggle-knob"></span></button>
+      </div>
+      <div class="toggle-row">
+        <span>Streaming response</span>
+        <button class="toggle-btn active" id="streamToggle" data-key="streamMode"><span class="toggle-knob"></span></button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Add to Knowledge Base</div>
+      <div id="kbStatsBox" class="info-box">Loading...</div>
+      <textarea id="kbTextInput" class="panel-textarea" placeholder="Paste any text, documentation, or notes..."></textarea>
+      <input type="text" id="kbTitleInput" class="panel-input" placeholder="Title (optional)"/>
+      <button class="btn-primary" id="kbAddBtn">Add to My Knowledge Base</button>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Fetch Website</div>
+      <div class="input-row">
+        <input type="text" id="fetchUrlInput" class="panel-input flex-1" placeholder="https://example.com"/>
+        <button class="btn-primary" id="fetchUrlBtn">Fetch</button>
+      </div>
+      <div id="fetchResultBox" class="info-box hidden" style="margin-top:8px;word-break:break-all;"></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Account</div>
+      <div id="accountBox" class="info-box">Loading...</div>
+      <button class="btn-danger" id="settingsLogoutBtn">Sign Out</button>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Supabase Database (Optional)</div>
+      <div class="info-box" style="font-size:.8rem;line-height:1.6">
+To use Supabase as your cloud database:
+1. Create project at supabase.com
+2. Add to .env:
+   SUPABASE_URL=https://xxx.supabase.co
+   SUPABASE_SERVICE_KEY=your-key
+   USE_SUPABASE=true
+3. Run SQL schema from src/db/supabase.js
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KNOWLEDGE / MEMORY PANEL -->
+<div id="memoryPanel" class="panel hidden">
+  <div class="panel-header">
+    <h3>📚 My Knowledge Base</h3>
+    <button class="icon-btn" id="closeMemory">✕</button>
+  </div>
+  <div class="panel-body">
+    <div class="panel-section">
+      <div class="input-row">
+        <input type="text" id="memSearchInput" class="panel-input flex-1" placeholder="Search your knowledge base..."/>
+        <button class="btn-primary" id="memSearchBtn">Search</button>
+      </div>
+    </div>
+    <div id="memResults" class="mem-results"></div>
+  </div>
+</div>
+
+<!-- Panel overlay -->
+<div id="panelOverlay" class="panel-overlay hidden"></div>
+
+<!-- Toast container -->
+<div id="toastStack" class="toast-stack"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

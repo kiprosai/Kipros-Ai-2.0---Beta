@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/users/
+data/vectors/
+data/sessions/
+models/
+*.bak
+.DS_Store
+Thumbs.db
+npm-debug.log*
+.kipros.json
